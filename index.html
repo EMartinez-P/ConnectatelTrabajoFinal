@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reporte Connectatel - Bloque 4</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --panel: #ffffff;
+      --ink: #17212b;
+      --muted: #60707d;
+      --line: #dce5e2;
+      --teal: #147d78;
+      --blue: #3168a6;
+      --coral: #d95c4c;
+      --gold: #c7922d;
+      --green: #5a8f54;
+      --shadow: 0 18px 50px rgba(26, 42, 52, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px 48px;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      padding: 56px 0 26px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 5.8rem);
+      line-height: 0.98;
+      margin: 0 0 20px;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.22rem);
+      margin: 0;
+    }
+
+    .hero-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .mini-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mini-bar-row {
+      display: grid;
+      grid-template-columns: 84px 1fr 58px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mini-track {
+      height: 10px;
+      background: #eef3f1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: -34px 0 36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(26, 42, 52, 0.08);
+    }
+
+    .kpi span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 34px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      background: #e9f0ee;
+      border: 1px solid var(--line);
+      color: #26333c;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+    }
+
+    .executive-story {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      margin: 0 0 34px;
+      align-items: stretch;
+    }
+
+    .executive-story article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(26, 42, 52, 0.07);
+    }
+
+    .executive-story h2 {
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      margin-bottom: 12px;
+    }
+
+    .executive-story p {
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .segment-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .segment-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fbfdfc;
+    }
+
+    .segment-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .segment-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .report-section {
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .section-number {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.45rem);
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .chart-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .chart-card,
+    .note-card,
+    .story-card,
+    .table-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(26, 42, 52, 0.07);
+    }
+
+    .chart-card h3,
+    .note-card h3,
+    .story-card h3,
+    .table-card h3 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+    }
+
+    .chart-card p,
+    .note-card p,
+    .story-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .story-card {
+      margin: 0 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .story-card h3 {
+      color: var(--teal);
+    }
+
+    .story-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .story-card li + li {
+      margin-top: 7px;
+    }
+
+    .chart {
+      width: 100%;
+      min-height: 250px;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .axis,
+    .chart-label,
+    .legend {
+      fill: var(--muted);
+      font-size: 12px;
+    }
+
+    .chart-value {
+      fill: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .grid-line {
+      stroke: #edf2f0;
+      stroke-width: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: #33424d;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+    }
+
+    .conclusion {
+      border-left: 4px solid var(--teal);
+      background: #eef6f4;
+      padding: 14px 16px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #25343c;
+      margin-top: 16px;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 34px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      .hero-layout,
+      .section-head,
+      .chart-grid,
+      .chart-grid.three,
+      .story-card,
+      .executive-story,
+      .kpis {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .kpis {
+        margin-top: 18px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .chart-card,
+      .kpi,
+      .note-card,
+      .story-card,
+      .table-card,
+      .executive-story article,
+      .hero-panel {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-layout">
+        <div>
+          <p class="eyebrow">Reporte Connectatel</p>
+          <h1>Analisis de datos para Connectatel</h1>
+          <p class="lead">Proyecto Integrador - Storytelling con datos.</p>
+        </div>
+        <aside class="hero-panel" aria-label="Resumen por ciudad">
+          <h2>Promedio de minutos por ciudad</h2>
+          <div id="heroCityBars" class="mini-bars"></div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Indicadores principales">
+      <div class="kpi"><span>Clientes analizados</span><strong id="kpiClientes"></strong></div>
+      <div class="kpi"><span>Promedio minutos</span><strong id="kpiPromedio"></strong></div>
+      <div class="kpi"><span>Mediana minutos</span><strong id="kpiMediana"></strong></div>
+      <div class="kpi"><span>Premium cancelados alto uso</span><strong id="kpiPremium"></strong></div>
+    </section>
+
+    <nav class="toc" aria-label="Navegacion del reporte">
+      <a href="#punto1">Columnas calculadas</a>
+      <a href="#punto2">Premium cancelados</a>
+      <a href="#punto3">Extremos</a>
+      <a href="#punto4">Mayor y menor uso</a>
+      <a href="#punto5">Consumo por plan</a>
+      <a href="#punto6">Ciudad y plan</a>
+      <a href="#punto7">Comparacion planes</a>
+      <a href="#punto8">Ranking ciudades</a>
+    </nav>
+
+    <section class="executive-story" aria-label="Lectura ejecutiva">
+      <article>
+        <p class="eyebrow">Resumen Connectatel</p>
+        <h2>Segmentos de mayor valor y patrones de uso</h2>
+        <p>El valor no aparece solo en el plan contratado. En este bloque, los segmentos mas interesantes combinan volumen, intensidad de minutos y riesgo de cancelacion. Premium tiene el promedio mas alto de minutos con 24.08, pero Basico concentra 2595 clientes y tambien contiene el maximo global de consumo con 155.69 minutos.</p>
+        <p>Por eso, Connectatel deberia mirar dos frentes al mismo tiempo: clientes Premium cancelados de alto uso, porque representan perdida de valor, y ciudades con alto consumo promedio, porque muestran mercados donde el servicio se usa con mas intensidad.</p>
+      </article>
+      <article>
+        <h2>Cifras que guian la historia</h2>
+        <div class="segment-list">
+          <div class="segment-item"><strong>Premium de alto riesgo</strong><span>91 clientes Premium cancelados estan por encima de la mediana de 19.78 minutos. Son solo 2.27% de la base, pero concentran un perfil sensible por plan y uso.</span></div>
+          <div class="segment-item"><strong>Basico de alto volumen</strong><span>Basico agrupa 2595 clientes, el 64.88% de la base. Aunque promedia 22.90 minutos, tiene el usuario de mayor consumo del dataset.</span></div>
+          <div class="segment-item"><strong>Ciudades de intensidad</strong><span>GDL lidera el ranking con 24.62 minutos promedio, seguida por Medellin con 23.84 y MTY con 23.74.</span></div>
+          <div class="segment-item"><strong>Uso mas frecuente</strong><span>1875 clientes se ubican entre 9 y 12 interacciones. El patron dominante no es extremo: es una actividad media y recurrente.</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="punto1" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 1</p>
+          <h2>Nuevas columnas calculadas</h2>
+        </div>
+        <p class="section-copy">Se agregaron minutos_por_llamada, total_interacciones y estado_cliente. Estas variables permiten leer el uso telefonico desde una perspectiva mas operativa.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Lectura inicial</h3>
+          <p>Antes de mirar clientes especificos, el primer paso es convertir registros de uso en senales mas faciles de interpretar. Un cliente no solo hace llamadas o envia mensajes: deja un patron de intensidad. Por eso se construye total_interacciones para medir actividad general y minutos_por_llamada para entender si las llamadas son breves o largas.</p>
+          <p>Para Connectatel, el segmento mas sano no necesariamente es el que mas consume, sino el que mantiene actividad recurrente. La zona de 9 a 12 interacciones agrupa 1875 clientes, por lo que representa el comportamiento mas comun de la base y sirve como referencia para comparar clientes de bajo y alto uso.</p>
+        </div>
+        <ul>
+          <li>Segmento base: clientes con 9 a 12 interacciones, el grupo mas numeroso.</li>
+          <li>Patron valioso: actividad constante combinada con minutos por encima de la mediana.</li>
+          <li>Senal de riesgo: clientes cancelados que siguen mostrando consumo alto.</li>
+        </ul>
+      </article>
+      <div class="chart-grid three">
+        <article class="chart-card"><h3>Distribucion de interacciones</h3><div id="chartInteractions" class="chart"></div></article>
+        <article class="chart-card"><h3>Distribucion de minutos</h3><div id="chartMinuteBins" class="chart"></div></article>
+        <article class="chart-card"><h3>Promedio por estado</h3><div id="chartStatus" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: la mayor parte de clientes se concentra entre 9 y 12 interacciones, mientras que el consumo de minutos se agrupa principalmente entre 16 y 30 minutos.</p>
+    </section>
+
+    <section id="punto2" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 2</p>
+          <h2>Clientes Premium cancelados con alto uso</h2>
+        </div>
+        <p class="section-copy">Se filtran clientes Premium, cancelados y con total_minutes por encima de la mediana general. El grupo tiene 91 clientes, equivalente al 2.27% de la base.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Por que importa este grupo</h3>
+          <p>Un cliente Premium que cancela y aun asi tenia alto consumo merece atencion especial. No parece un usuario inactivo ni alguien que abandono por falta de uso. Puede representar una perdida mas sensible, porque pagaba un plan superior y mantenia actividad por encima de la mediana.</p>
+          <p>Este es uno de los segmentos mas valiosos para recuperar o estudiar: son 91 clientes, equivalentes al 2.27% de la base. Bogota aporta 32 casos y CDMX 25, asi que la perdida se concentra principalmente en mercados grandes.</p>
+        </div>
+        <ul>
+          <li>Segmento valioso: Premium cancelado con minutos por encima de 19.78.</li>
+          <li>Patron de uso: clientes que consumian mas que la mediana antes de salir.</li>
+          <li>Prioridad geografica: Bogota y CDMX concentran 57 de los 91 casos.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Clientes por ciudad</h3><div id="chartPremiumCity" class="chart"></div></article>
+        <article class="chart-card"><h3>Promedio de minutos del grupo</h3><div id="chartPremiumMinutes" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: Bogota y CDMX concentran la mayor cantidad de clientes Premium cancelados de alto uso. Cali tiene pocos casos, pero el promedio de minutos mas alto dentro del grupo.</p>
+    </section>
+
+    <section id="punto3" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 3</p>
+          <h2>Extremos del dataset ordenado</h2>
+        </div>
+        <p class="section-copy">Se ordeno el dataset por total_minutes y total_messages para identificar usuarios de uso alto y bajo con consumo positivo.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Los bordes del comportamiento</h3>
+          <p>Los promedios cuentan una parte de la historia, pero los extremos muestran los casos que pueden cambiar la lectura del negocio. En la parte alta aparecen usuarios con consumos muy superiores al promedio; en la parte baja aparecen clientes con uso positivo minimo, que aun asi dejaron alguna senal de actividad.</p>
+          <p>El top 10 es un segmento de alto valor por intensidad: todos superan los 143 minutos, frente a un promedio general de 23.31. En el otro extremo, los consumos positivos menores a 0.30 minutos muestran clientes que existen en la base, pero casi no usan llamadas.</p>
+        </div>
+        <ul>
+          <li>Segmento de alto valor: usuarios con mas de 143 minutos.</li>
+          <li>Segmento de baja activacion: usuarios con menos de 0.30 minutos positivos.</li>
+          <li>Patron clave: pocos clientes pueden alejarse mucho del promedio general.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Top 10 usuarios por minutos</h3><div id="chartTopUsers" class="chart"></div></article>
+        <article class="chart-card"><h3>10 usuarios con menor consumo positivo</h3><div id="chartLowUsers" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: los usuarios de mayor consumo superan los 143 minutos, mientras que los consumos positivos mas bajos son menores a 0.30 minutos. Por eso se usa "menor consumo positivo" en lugar de graficar usuarios con cero minutos.</p>
+    </section>
+
+    <section id="punto4" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 4</p>
+          <h2>Cliente con mayor y menor uso</h2>
+        </div>
+        <p class="section-copy">La comparacion directa muestra como se comportan los casos extremos del bloque.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Dos clientes, dos senales distintas</h3>
+          <p>Al bajar del ranking a la fila exacta, el analisis se vuelve mas concreto. El maximo muestra a un cliente que concentra una cantidad alta de minutos en pocas llamadas, mientras que el minimo conserva actividad de mensajes sin minutos de llamada.</p>
+          <p>El usuario 13953 es un ejemplo de cliente Basico muy valioso por uso: 155.69 minutos en 7 llamadas. En contraste, el usuario 10076 tiene cero minutos pero 9 mensajes, una senal de que la relacion puede mantenerse por canales distintos a llamada.</p>
+        </div>
+        <ul>
+          <li>Cliente de alto valor: Basico en GDL con 155.69 minutos.</li>
+          <li>Cliente de uso alternativo: cero minutos, pero 9 mensajes.</li>
+          <li>Patron clave: minutos y mensajes deben leerse juntos.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Metricas de extremos</h3><div id="chartExtremeMetrics" class="chart"></div></article>
+        <article class="table-card"><h3>Detalle de usuarios extremos</h3><div id="tableExtremes"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: el usuario con mas minutos pertenece al plan Basico en GDL. El minimo tiene cero minutos y aun asi registra mensajes, lo que sugiere un patron de uso orientado a texto.</p>
+    </section>
+
+    <section id="punto5" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 5</p>
+          <h2>Consumo por plan</h2>
+        </div>
+        <p class="section-copy">Se agrupan minutos promedio, maximos y conteo de clientes para Basico y Premium.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Plan no siempre significa intensidad</h3>
+          <p>La intuicion podria sugerir que Premium deberia tener un uso claramente superior. Los datos muestran una diferencia, pero no una brecha fuerte. Premium supera a Basico en promedio, aunque Basico concentra mas clientes y tambien contiene el usuario con mayor total de minutos.</p>
+          <p>Para Connectatel, Premium es valioso por ingreso potencial y mayor promedio de uso; Basico es valioso por escala. El reto es no descuidar clientes Basico intensivos, porque algunos consumen tanto o mas que los Premium.</p>
+        </div>
+        <ul>
+          <li>Premium: segmento de mayor promedio, con 24.08 minutos.</li>
+          <li>Basico: segmento de mayor volumen, con 2595 clientes.</li>
+          <li>Patron clave: alto consumo existe en ambos planes.</li>
+        </ul>
+      </article>
+      <div class="chart-grid three">
+        <article class="chart-card"><h3>Promedio de minutos</h3><div id="chartPlanAvg" class="chart"></div></article>
+        <article class="chart-card"><h3>Maximo de minutos</h3><div id="chartPlanMax" class="chart"></div></article>
+        <article class="chart-card"><h3>Clientes por plan</h3><div id="chartPlanClients" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: Premium tiene un promedio de minutos ligeramente mayor, pero Basico concentra mas clientes y tambien contiene el maximo global de minutos.</p>
+    </section>
+
+    <section id="punto6" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 6</p>
+          <h2>Consumo por ciudad y plan</h2>
+        </div>
+        <p class="section-copy">La segmentacion por ciudad y plan permite ver combinaciones especificas con mayor consumo promedio.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>La geografia cambia la lectura</h3>
+          <p>Cuando se combinan ciudad y plan aparecen matices que no se ven al mirar solo el promedio general. GDL con Basico queda arriba, pero en otras ciudades el plan Premium tiene mejor desempeno promedio. Esto sugiere que el comportamiento del plan depende tambien del mercado local.</p>
+          <p>El segmento GDL + Basico combina un promedio lider de 25.00 minutos con 298 clientes, una mezcla atractiva entre intensidad y volumen. Medellin + Premium queda muy cerca con 24.99 minutos, aunque con 218 clientes.</p>
+        </div>
+        <ul>
+          <li>Segmento lider: GDL + Basico con 25.00 minutos.</li>
+          <li>Segmento Premium fuerte: Medellin + Premium con 24.99 minutos.</li>
+          <li>Patron clave: la ciudad modifica el valor relativo del plan.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card wide"><h3>Promedio de minutos por ciudad y plan</h3><div id="chartCityPlan" class="chart"></div></article>
+        <article class="chart-card"><h3>Clientes por combinacion</h3><div id="chartCityPlanClients" class="chart"></div></article>
+        <article class="table-card"><h3>Top combinaciones</h3><div id="tableCityPlan"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: GDL con plan Basico lidera el promedio de minutos. En ciudades como Bogota y CDMX, Premium supera a Basico en consumo promedio.</p>
+    </section>
+
+    <section id="punto7" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 7</p>
+          <h2>Comparacion entre Basico y Premium</h2>
+        </div>
+        <p class="section-copy">Se comparan llamadas y mensajes promedio para observar si los planes tienen patrones de interaccion distintos.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Frecuencia parecida, minutos distintos</h3>
+          <p>Al comparar llamadas y mensajes promedio, los planes se parecen mucho. Eso cambia la interpretacion: Premium no parece destacar porque sus clientes hagan muchas mas acciones, sino porque sus minutos promedio son apenas mas altos.</p>
+          <p>El patron de uso valioso no esta en la cantidad de eventos, sino en la calidad o duracion de esos eventos. Basico tiene 4.45 llamadas promedio y Premium 4.52; la diferencia es pequena. En mensajes, ambos estan alrededor de 5.5.</p>
+        </div>
+        <ul>
+          <li>Basico: 4.45 llamadas y 5.53 mensajes promedio.</li>
+          <li>Premium: 4.52 llamadas y 5.52 mensajes promedio.</li>
+          <li>Patron clave: el valor se explica mas por duracion que por frecuencia.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Llamadas y mensajes promedio</h3><div id="chartCallsMessages" class="chart"></div></article>
+        <article class="chart-card"><h3>Interacciones promedio por plan</h3><div id="chartPlanInteractions" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: ambos planes son muy parecidos en llamadas, mensajes e interacciones. La diferencia de consumo aparece mas en minutos que en frecuencia de acciones.</p>
+    </section>
+
+    <section id="punto8" class="report-section">
+      <div class="section-head">
+        <div>
+          <p class="section-number">Punto 8</p>
+          <h2>Ranking de ciudades por minutos</h2>
+        </div>
+        <p class="section-copy">El ranking ordena las ciudades por promedio de minutos y lo contrasta con cantidad de clientes.</p>
+      </div>
+      <article class="story-card">
+        <div>
+          <h3>Volumen no es lo mismo que consumo</h3>
+          <p>El cierre del reporte compara dos ideas que a veces se confunden: donde hay mas clientes y donde se consume mas. Bogota tiene la base mas grande, pero GDL lidera por promedio de minutos. Esto muestra que una ciudad pequena en volumen puede ser importante por intensidad de uso.</p>
+          <p>Para Connectatel, Bogota es clave por escala con 1277 clientes, mientras que GDL es clave por intensidad con 24.62 minutos promedio. Medellin tambien aparece como mercado atractivo porque combina 616 clientes y el segundo mejor promedio.</p>
+        </div>
+        <ul>
+          <li>Segmento por intensidad: GDL con 24.62 minutos promedio.</li>
+          <li>Segmento por escala: Bogota con 1277 clientes.</li>
+          <li>Segmento balanceado: Medellin con 616 clientes y 23.84 minutos.</li>
+        </ul>
+      </article>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Ranking por promedio</h3><div id="chartCityRanking" class="chart"></div></article>
+        <article class="chart-card"><h3>Clientes por ciudad</h3><div id="chartCityClients" class="chart"></div></article>
+      </div>
+      <p class="conclusion">Conclusion: GDL lidera en promedio de minutos, pero Bogota tiene la base de clientes mas grande. Volumen de clientes y consumo promedio no son equivalentes.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Reporte Hecho por Valentina Perez - Carlos Osorio - Estefania Martinez Guzman - 2026-07-06</p>
+    </footer>
+  </main>
+
+  <script>
+    const data = {
+      kpis: { clientes: 4000, promedio_minutos: 23.31, mediana_minutos: 19.78, premium_cancelados_alto: 91, porcentaje_premium_cancelados_alto: 2.27, promedio_interacciones: 10.0 },
+      plan: [
+        { plan: "Basico", promedio_minutos: 22.9, maximo_minutos: 155.69, clientes: 2595, promedio_interacciones: 9.98 },
+        { plan: "Premium", promedio_minutos: 24.08, maximo_minutos: 153.06, clientes: 1405, promedio_interacciones: 10.04 }
+      ],
+      city: [
+        { city: "GDL", promedio_minutos: 24.62, clientes: 450, promedio_mensajes: 5.37 },
+        { city: "Medellin", promedio_minutos: 23.84, clientes: 616, promedio_mensajes: 5.44 },
+        { city: "MTY", promedio_minutos: 23.74, clientes: 407, promedio_mensajes: 5.41 },
+        { city: "Cali", promedio_minutos: 23.09, clientes: 424, promedio_mensajes: 5.53 },
+        { city: "CDMX", promedio_minutos: 22.94, clientes: 826, promedio_mensajes: 5.58 },
+        { city: "Bogota", promedio_minutos: 22.77, clientes: 1277, promedio_mensajes: 5.62 }
+      ],
+      cityPlan: [
+        { city: "GDL", plan: "Basico", promedio_minutos: 25.0, clientes: 298 },
+        { city: "Medellin", plan: "Premium", promedio_minutos: 24.99, clientes: 218 },
+        { city: "CDMX", plan: "Premium", promedio_minutos: 24.29, clientes: 287 },
+        { city: "Bogota", plan: "Premium", promedio_minutos: 24.2, clientes: 454 },
+        { city: "MTY", plan: "Basico", promedio_minutos: 23.95, clientes: 275 },
+        { city: "GDL", plan: "Premium", promedio_minutos: 23.88, clientes: 152 },
+        { city: "MTY", plan: "Premium", promedio_minutos: 23.31, clientes: 132 },
+        { city: "Medellin", plan: "Basico", promedio_minutos: 23.22, clientes: 398 },
+        { city: "Cali", plan: "Basico", promedio_minutos: 23.2, clientes: 262 },
+        { city: "Cali", plan: "Premium", promedio_minutos: 22.92, clientes: 162 },
+        { city: "CDMX", plan: "Basico", promedio_minutos: 22.22, clientes: 539 },
+        { city: "Bogota", plan: "Basico", promedio_minutos: 21.98, clientes: 823 }
+      ],
+      status: [
+        { estado_cliente: "Activo", promedio_minutos: 23.21, clientes: 3534, promedio_interacciones: 9.98 },
+        { estado_cliente: "Cancelado", promedio_minutos: 24.05, clientes: 466, promedio_interacciones: 10.16 }
+      ],
+      topUsers: [
+        { user_id: 13953, plan: "Basico", city: "GDL", total_minutes: 155.69, total_messages: 0, total_calls: 7 },
+        { user_id: 10189, plan: "Basico", city: "MTY", total_minutes: 155.42, total_messages: 9, total_calls: 4 },
+        { user_id: 10534, plan: "Premium", city: "CDMX", total_minutes: 153.06, total_messages: 3, total_calls: 4 },
+        { user_id: 10585, plan: "Premium", city: "GDL", total_minutes: 153.02, total_messages: 5, total_calls: 5 },
+        { user_id: 10085, plan: "Basico", city: "GDL", total_minutes: 152.36, total_messages: 6, total_calls: 5 },
+        { user_id: 10349, plan: "Basico", city: "GDL", total_minutes: 150.92, total_messages: 6, total_calls: 7 },
+        { user_id: 10216, plan: "Premium", city: "GDL", total_minutes: 148.76, total_messages: 4, total_calls: 6 },
+        { user_id: 13265, plan: "Premium", city: "MTY", total_minutes: 147.53, total_messages: 5, total_calls: 6 },
+        { user_id: 12961, plan: "Premium", city: "Cali", total_minutes: 146.92, total_messages: 8, total_calls: 4 },
+        { user_id: 13325, plan: "Basico", city: "MTY", total_minutes: 143.97, total_messages: 4, total_calls: 7 }
+      ],
+      lowUsers: [
+        { user_id: 10977, plan: "Premium", city: "Bogota", total_minutes: 0.02, total_messages: 6, total_calls: 1 },
+        { user_id: 12095, plan: "Premium", city: "MTY", total_minutes: 0.02, total_messages: 7, total_calls: 1 },
+        { user_id: 12153, plan: "Basico", city: "GDL", total_minutes: 0.06, total_messages: 5, total_calls: 2 },
+        { user_id: 11956, plan: "Basico", city: "CDMX", total_minutes: 0.11, total_messages: 2, total_calls: 1 },
+        { user_id: 12401, plan: "Premium", city: "CDMX", total_minutes: 0.14, total_messages: 6, total_calls: 1 },
+        { user_id: 12610, plan: "Premium", city: "CDMX", total_minutes: 0.18, total_messages: 9, total_calls: 1 },
+        { user_id: 12300, plan: "Premium", city: "Bogota", total_minutes: 0.22, total_messages: 3, total_calls: 1 },
+        { user_id: 12807, plan: "Basico", city: "CDMX", total_minutes: 0.25, total_messages: 1, total_calls: 1 },
+        { user_id: 11437, plan: "Premium", city: "MTY", total_minutes: 0.25, total_messages: 4, total_calls: 2 },
+        { user_id: 12966, plan: "Premium", city: "CDMX", total_minutes: 0.28, total_messages: 8, total_calls: 1 }
+      ],
+      interactionBins: [
+        { rango: "0-2", clientes: 12 }, { rango: "3-5", clientes: 278 }, { rango: "6-8", clientes: 1016 },
+        { rango: "9-12", clientes: 1875 }, { rango: "13-20", clientes: 813 }, { rango: "21+", clientes: 6 }
+      ],
+      minuteBins: [
+        { rango: "0-5", clientes: 368 }, { rango: "6-15", clientes: 1085 }, { rango: "16-30", clientes: 1453 },
+        { rango: "31-60", clientes: 972 }, { rango: "61-100", clientes: 91 }, { rango: "101+", clientes: 31 }
+      ],
+      callsMessages: [
+        { plan: "Basico", llamadas: 4.45, mensajes: 5.53 },
+        { plan: "Premium", llamadas: 4.52, mensajes: 5.52 }
+      ],
+      premiumCity: [
+        { city: "Bogota", clientes: 32, promedio_minutos: 36.85 },
+        { city: "CDMX", clientes: 25, promedio_minutos: 35.48 },
+        { city: "Medellin", clientes: 15, promedio_minutos: 36.83 },
+        { city: "Cali", clientes: 8, promedio_minutos: 40.14 },
+        { city: "GDL", clientes: 6, promedio_minutos: 37.16 },
+        { city: "MTY", clientes: 5, promedio_minutos: 32.78 }
+      ],
+      extremeRows: [
+        { user_id: 13953, plan: "Basico", city: "GDL", total_minutes: 155.69, total_calls: 7, total_messages: 0, total_interacciones: 7, minutos_por_llamada: 22.24 },
+        { user_id: 10076, plan: "Basico", city: "MTY", total_minutes: 0, total_calls: 0, total_messages: 9, total_interacciones: 9, minutos_por_llamada: 0 }
+      ]
+    };
+
+    const colors = ["#147d78", "#3168a6", "#d95c4c", "#c7922d", "#5a8f54", "#765aa6", "#9a5b3f"];
+    const fmt = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+    }
+
+    function setText(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    function barChart(id, rows, labelKey, valueKey, options = {}) {
+      const container = document.getElementById(id);
+      const width = 620;
+      const rowHeight = options.rowHeight || 34;
+      const margin = { top: 18, right: 70, bottom: 24, left: options.left || 96 };
+      const height = margin.top + margin.bottom + rows.length * rowHeight;
+      const max = Math.max(...rows.map(row => Number(row[valueKey])), 1);
+      const color = options.color || colors[0];
+      const valueLabel = options.valueLabel || (value => fmt.format(value));
+      let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.title || "Grafico de barras")}">`;
+      rows.forEach((row, index) => {
+        const y = margin.top + index * rowHeight + 5;
+        const value = Number(row[valueKey]);
+        const barWidth = Math.max((width - margin.left - margin.right) * value / max, value > 0 ? 2 : 0);
+        svg += `<text class="chart-label" x="${margin.left - 10}" y="${y + 14}" text-anchor="end">${esc(row[labelKey])}</text>`;
+        svg += `<rect x="${margin.left}" y="${y}" width="${barWidth}" height="18" rx="4" fill="${color}"></rect>`;
+        svg += `<text class="chart-value" x="${margin.left + barWidth + 8}" y="${y + 14}">${esc(valueLabel(value, row))}</text>`;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function columnChart(id, rows, labelKey, valueKey, options = {}) {
+      const container = document.getElementById(id);
+      const width = 620;
+      const height = 300;
+      const margin = { top: 20, right: 24, bottom: 54, left: 44 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      const max = Math.max(...rows.map(row => Number(row[valueKey])), 1);
+      const gap = 12;
+      const barW = (plotW - gap * (rows.length - 1)) / rows.length;
+      let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.title || "Grafico de columnas")}">`;
+      for (let i = 0; i <= 4; i++) {
+        const y = margin.top + plotH - (plotH * i / 4);
+        svg += `<line class="grid-line" x1="${margin.left}" x2="${width - margin.right}" y1="${y}" y2="${y}"></line>`;
+      }
+      rows.forEach((row, index) => {
+        const value = Number(row[valueKey]);
+        const h = plotH * value / max;
+        const x = margin.left + index * (barW + gap);
+        const y = margin.top + plotH - h;
+        svg += `<rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="5" fill="${options.color || colors[index % colors.length]}"></rect>`;
+        svg += `<text class="chart-value" x="${x + barW / 2}" y="${y - 6}" text-anchor="middle">${esc(fmt.format(value))}</text>`;
+        svg += `<text class="axis" x="${x + barW / 2}" y="${height - 20}" text-anchor="middle">${esc(row[labelKey])}</text>`;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function groupedChart(id, rows, groupKey, series, options = {}) {
+      const container = document.getElementById(id);
+      const width = 720;
+      const height = 340;
+      const margin = { top: 34, right: 28, bottom: 58, left: 46 };
+      const plotW = width - margin.left - margin.right;
+      const plotH = height - margin.top - margin.bottom;
+      const max = Math.max(...rows.flatMap(row => series.map(s => Number(row[s.key]))), 1);
+      const groupGap = 22;
+      const groupW = (plotW - groupGap * (rows.length - 1)) / rows.length;
+      const barW = Math.max(8, (groupW - 8) / series.length);
+      let svg = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(options.title || "Grafico agrupado")}">`;
+      series.forEach((s, i) => {
+        svg += `<rect x="${margin.left + i * 112}" y="8" width="12" height="12" rx="3" fill="${s.color || colors[i]}"></rect>`;
+        svg += `<text class="legend" x="${margin.left + i * 112 + 18}" y="19">${esc(s.label)}</text>`;
+      });
+      for (let i = 0; i <= 4; i++) {
+        const y = margin.top + plotH - (plotH * i / 4);
+        svg += `<line class="grid-line" x1="${margin.left}" x2="${width - margin.right}" y1="${y}" y2="${y}"></line>`;
+      }
+      rows.forEach((row, groupIndex) => {
+        const groupX = margin.left + groupIndex * (groupW + groupGap);
+        series.forEach((s, seriesIndex) => {
+          const value = Number(row[s.key]);
+          const h = plotH * value / max;
+          const x = groupX + seriesIndex * barW;
+          const y = margin.top + plotH - h;
+          svg += `<rect x="${x}" y="${y}" width="${barW - 3}" height="${h}" rx="4" fill="${s.color || colors[seriesIndex]}"></rect>`;
+        });
+        svg += `<text class="axis" x="${groupX + groupW / 2}" y="${height - 24}" text-anchor="middle">${esc(row[groupKey])}</text>`;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function groupedCityPlanChart(id, valueKey) {
+      const cities = data.city.map(row => row.city);
+      const rows = cities.map(city => {
+        const basico = data.cityPlan.find(row => row.city === city && row.plan === "Basico") || {};
+        const premium = data.cityPlan.find(row => row.city === city && row.plan === "Premium") || {};
+        return { city, Basico: basico[valueKey] || 0, Premium: premium[valueKey] || 0 };
+      });
+      groupedChart(id, rows, "city", [
+        { key: "Basico", label: "Basico", color: "#147d78" },
+        { key: "Premium", label: "Premium", color: "#d95c4c" }
+      ]);
+    }
+
+    function table(id, rows, columns) {
+      const html = `<table><thead><tr>${columns.map(col => `<th class="${col.num ? "num" : ""}">${esc(col.label)}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${columns.map(col => `<td class="${col.num ? "num" : ""}">${esc(col.format ? col.format(row[col.key], row) : row[col.key])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      document.getElementById(id).innerHTML = html;
+    }
+
+    function metricExtremesChart() {
+      const maxRow = data.extremeRows[0];
+      const minRow = data.extremeRows[1];
+      const rows = [
+        { metrica: "Minutos", Maximo: maxRow.total_minutes, Minimo: minRow.total_minutes },
+        { metrica: "Llamadas", Maximo: maxRow.total_calls, Minimo: minRow.total_calls },
+        { metrica: "Mensajes", Maximo: maxRow.total_messages, Minimo: minRow.total_messages },
+        { metrica: "Interacciones", Maximo: maxRow.total_interacciones, Minimo: minRow.total_interacciones }
+      ];
+      groupedChart("chartExtremeMetrics", rows, "metrica", [
+        { key: "Maximo", label: "Maximo", color: "#d95c4c" },
+        { key: "Minimo", label: "Minimo", color: "#3168a6" }
+      ]);
+    }
+
+    function heroBars() {
+      const max = Math.max(...data.city.map(row => row.promedio_minutos));
+      document.getElementById("heroCityBars").innerHTML = data.city.map(row => `
+        <div class="mini-bar-row">
+          <span>${esc(row.city)}</span>
+          <div class="mini-track"><div class="mini-fill" style="width:${row.promedio_minutos / max * 100}%"></div></div>
+          <strong>${fmt.format(row.promedio_minutos)}</strong>
+        </div>
+      `).join("");
+    }
+
+    function init() {
+      setText("kpiClientes", fmt.format(data.kpis.clientes));
+      setText("kpiPromedio", fmt.format(data.kpis.promedio_minutos));
+      setText("kpiMediana", fmt.format(data.kpis.mediana_minutos));
+      setText("kpiPremium", `${fmt.format(data.kpis.premium_cancelados_alto)} (${fmt.format(data.kpis.porcentaje_premium_cancelados_alto)}%)`);
+      heroBars();
+
+      columnChart("chartInteractions", data.interactionBins, "rango", "clientes", { color: "#147d78" });
+      columnChart("chartMinuteBins", data.minuteBins, "rango", "clientes", { color: "#3168a6" });
+      barChart("chartStatus", data.status, "estado_cliente", "promedio_minutos", { color: "#d95c4c", left: 90 });
+
+      barChart("chartPremiumCity", data.premiumCity, "city", "clientes", { color: "#147d78", left: 80 });
+      barChart("chartPremiumMinutes", data.premiumCity, "city", "promedio_minutos", { color: "#c7922d", left: 80 });
+
+      barChart("chartTopUsers", data.topUsers.map(row => ({ ...row, label: String(row.user_id) })), "label", "total_minutes", { color: "#d95c4c", left: 82 });
+      barChart("chartLowUsers", data.lowUsers.map(row => ({ ...row, label: String(row.user_id) })), "label", "total_minutes", { color: "#3168a6", left: 82, valueLabel: value => value.toFixed(2) });
+
+      metricExtremesChart();
+      table("tableExtremes", data.extremeRows, [
+        { key: "user_id", label: "Usuario" },
+        { key: "plan", label: "Plan" },
+        { key: "city", label: "Ciudad" },
+        { key: "total_minutes", label: "Minutos", num: true },
+        { key: "total_calls", label: "Llamadas", num: true },
+        { key: "total_messages", label: "Mensajes", num: true }
+      ]);
+
+      columnChart("chartPlanAvg", data.plan, "plan", "promedio_minutos", { color: "#147d78" });
+      columnChart("chartPlanMax", data.plan, "plan", "maximo_minutos", { color: "#d95c4c" });
+      columnChart("chartPlanClients", data.plan, "plan", "clientes", { color: "#3168a6" });
+
+      groupedCityPlanChart("chartCityPlan", "promedio_minutos");
+      groupedCityPlanChart("chartCityPlanClients", "clientes");
+      table("tableCityPlan", data.cityPlan.slice(0, 8), [
+        { key: "city", label: "Ciudad" },
+        { key: "plan", label: "Plan" },
+        { key: "promedio_minutos", label: "Promedio", num: true },
+        { key: "clientes", label: "Clientes", num: true }
+      ]);
+
+      groupedChart("chartCallsMessages", data.callsMessages, "plan", [
+        { key: "llamadas", label: "Llamadas", color: "#147d78" },
+        { key: "mensajes", label: "Mensajes", color: "#d95c4c" }
+      ]);
+      columnChart("chartPlanInteractions", data.plan, "plan", "promedio_interacciones", { color: "#5a8f54" });
+
+      barChart("chartCityRanking", data.city, "city", "promedio_minutos", { color: "#147d78", left: 80 });
+      barChart("chartCityClients", data.city.slice().sort((a, b) => b.clientes - a.clientes), "city", "clientes", { color: "#3168a6", left: 80 });
+    }
+
+    init();
+  </script>
+</body>
+</html>
